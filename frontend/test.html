@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест API</title>
+</head>
+<body>
+    <h1>Тест подключения к API</h1>
+
+    <button onclick="testAPI()">Проверить API</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+
+            try {
+                // Пробуем получить записи
+                const response = await fetch('http://localhost:8000/appointments/');
+
+                if (response.ok) {
+                    const data = await response.json();
+                    result.innerHTML = `<p style="color: green;">✅ API работает! Записей: ${data.length}</p>`;
+                } else {
+                    result.innerHTML = `<p style="color: red;">❌ Ошибка API: ${response.status}</p>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<p style="color: red;">❌ Не могу подключиться к API: ${error.message}</p>`;
+            }
+        }
+
+        // Автоматически проверяем при загрузке
+        window.onload = testAPI;
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Салон Красоты SalonBeauty ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Блестки фон -->
+    <div class="sparkles"></div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1><i class="fas fa-spa"></i> SalonBeauty <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">✨ Салон красоты №1 (по мнению Вертепа Анны) ✨</p>
+        </header>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Левая колонка - форма добавления -->
+            <div class="left-column">
+                <div class="card form-card">
+                    <h2><i class="fas fa-calendar-plus"></i> Новая запись</h2>
+
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="clientName"><i class="fas fa-user"></i> Имя клиента</label>
+                            <input type="text" id="clientName" placeholder="Введите имя" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceType"><i class="fas fa-cut"></i> Услуга</label>
+                            <select id="serviceType" required>
+                                <option value="">Выберите услугу</option>
+                                <option value="реснички">💖 Реснички</option>
+                                <option value="маникюр">💅 Маникюр</option>
+                                <option value="педикюр">🦶 Педикюр</option>
+                                <option value="спа-процедуры">🌸 Спа-процедуры</option>
+                                <option value="укладка">💇 Укладка</option>
+                                <option value="макияж">💄 Макияж</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentDate"><i class="fas fa-clock"></i> Дата и время</label>
+                            <input type="datetime-local" id="appointmentDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber"><i class="fas fa-phone"></i> Телефон</label>
+                            <input type="tel" id="phoneNumber" placeholder="+7 (999) 999-99-99">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes"><i class="fas fa-sticky-note"></i> Примечания</label>
+                            <textarea id="notes" placeholder="Пожелания клиента..." rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-pink">
+                            <i class="fas fa-plus-circle"></i> Добавить запись
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Правая колонка - список записей -->
+            <div class="right-column">
+                <div class="card list-card">
+                    <h2><i class="fas fa-list"></i> Записи на сегодня</h2>
+                    <div class="filter">
+                        <input type="date" id="filterDate">
+                        <button onclick="loadAppointments()" class="btn btn-lavender">
+                            <i class="fas fa-sync"></i> Обновить
+                        </button>
+                    </div>
+
+                    <div id="appointmentsList" class="appointments-list">
+                        <!-- Сюда будут загружаться записи -->
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Загружаем записи...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Управление записями -->
+        <div class="management-section">
+            <div class="card management-card">
+                <h2><i class="fas fa-cog"></i> Управление записями</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <input type="number" id="appointmentId" placeholder="ID записи" min="1">
+                        <input type="datetime-local" id="newDate" placeholder="Новая дата">
+                        <button onclick="rescheduleAppointment()" class="btn btn-purple">
+                            <i class="fas fa-calendar-alt"></i> Перенести
+                        </button>
+                        <button onclick="deleteAppointment()" class="btn btn-rose">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3 id="totalClients">0</h3>
+                <p>Всего клиентов</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3 id="todayAppointments">0</h3>
+                <p>На сегодня</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3 id="popularService">-</h3>
+                <p>Популярная услуга</p>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>💖 С любовью SalonBeauty 💖</p>
+            <p class="sparkle-text">Блестим и сияем вместе с вами! ✨</p>
+        </footer>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
